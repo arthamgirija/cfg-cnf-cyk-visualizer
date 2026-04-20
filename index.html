@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFG → CNF → CYK Visualizer | Theory of Computation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<div class="container">
+
+<div class="header">
+<h1>🔤 CFG → CNF → CYK Parser Visualizer</h1>
+<p class="subtitle">Interactive Theory of Computation Exploration Tool</p>
+<p class="description">Step-by-step visual conversion from Context-Free Grammar to Chomsky Normal Form, followed by CYK algorithm parsing</p>
+</div>
+
+<!-- Input Section -->
+<div class="card">
+
+<div class="two-column">
+
+<div class="column">
+<h3>📝 Enter Grammar (CFG)</h3>
+<p class="hint">Format: A->a|BC</p>
+<textarea id="grammar" placeholder="Enter grammar rules..."></textarea>
+</div>
+
+<div class="column">
+<h3>🔤 String to Parse</h3>
+<input type="text" id="string" placeholder="e.g., baab">
+<div id="status" class="status"></div>
+<div class="button-group">
+<button onclick="runVisualization()" class="btn-primary">▶ Start Visualization</button>
+<button onclick="clearEverything()" class="btn-secondary">🔄 Clear</button>
+<button onclick="loadExample()" class="btn-tertiary">📋 Load Example</button>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- CFG to CNF Conversion Section -->
+<div class="card" id="conversion-card" style="display:none;">
+<h2>📊 Phase 1: CFG → CNF Conversion</h2>
+<div class="conversion-process">
+<div id="conversion-steps" class="conversion-steps"></div>
+</div>
+</div>
+
+<!-- CNF Display Section -->
+<div class="card" id="cnf-card" style="display:none;">
+<h3>✅ Converted to Chomsky Normal Form (CNF)</h3>
+<div id="cnf-output" class="cnf-output"></div>
+</div>
+
+<!-- CYK Algorithm Section -->
+<div class="card" id="result-card" style="display:none;">
+
+<h2>🎯 CYK Parsing Table</h2>
+<p id="result-text"></p>
+
+<div id="table" class="table-container"></div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
